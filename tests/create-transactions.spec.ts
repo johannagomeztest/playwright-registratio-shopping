@@ -1,11 +1,15 @@
 import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
+import { LoginPage } from '../pageobjects/login/login/LoginPage';
+import { NavigateTo } from '../pageobjects/login/navigate/NavigateTo';
 
 test('create transactions', async ({ page }) => {
     // 1. Aumentamos el tiempo a 60 segundos
     test.setTimeout(60000); 
 
-    await page.goto('http://127.0.0.1:5500/login.html');
+    const navigateTo = new NavigateTo(page)
+    await navigateTo.loginPage()
+
 
     // Login
     await page.locator('input#username').fill('user');

@@ -14,10 +14,17 @@ constructor(page: Page){
 async loginPage(){
 
     await this.page.goto('http://127.0.0.1:5500/login.html')
-
     
 }
 
+async registrationPage(){
+    await this.page.goto('http://127.0.0.1:5501/register.html')
 
+}
+
+async shoppingCardPage(){
+    await this.page.goto('http://127.0.0.1:5500')
+
+}
 
 }

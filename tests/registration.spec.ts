@@ -1,36 +1,34 @@
 import {test, expect} from '@playwright/test'
+import { AddRegistrationPage } from '../pageobjects/login/registration/addregistration'
+import { NavigateTo } from '../pageobjects/login/navigate/NavigateTo'
+import { faker} from '@faker-js/faker'
 
-test('registration', async ({ page }, testInfo) => {
+test('userRegistration', async ({ page }) => {
 
-    await page.goto('http://127.0.0.1:5501/register.html')
+    const navigateTo = new NavigateTo(page)
+    await navigateTo.registrationPage()
+    
+    const addRegistrationPage = new AddRegistrationPage(page)
 
-    const name ='Johanna'
-    const lastName ='Gómez'
-    const age = '25'
+    const name =faker.person.firstName()
+    const lastName = faker.person.lastName().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    const age = faker.number.int({min:18, max:70}).toString()
     const country = 'Colombia'
-    const email = 'johanitagomez17@gmail.com'
-    const sex = 'F'
+    const email = faker.internet.email()
+    const sex = faker.helpers.arrayElement(['F','M'])
 
-    await page.locator("id=name").fill(name)
-    await page.locator("id=last-name").fill(lastName)
-    await page.locator("xpath=//label[contains(., 'Edad')]/following-sibling::input").fill(age)
-    await page.locator("id=country").selectOption(country)
-    await page.locator(`input[value='${sex}']`).click()
-    await page.locator("id=email").fill(email)
-    await page.locator("id=monday").click()
-    await page.locator("id=picture").setInputFiles('images/casa.jfif')
+    await page.screenshot({ path: 'evidencias/inicio.png' })
 
-    /*await testInfo.attach('register1', {
-        body: await page.screenshot(),
-        contentType: 'image/png'
-    })
-    await page.screenshot({path: 'screenshots/register1.png', fullPage:true})*/
+    await addRegistrationPage.AddRegistration(name, lastName, age, country, sex, email)
+   
+    await page.screenshot({ path: 'evidencias/formulario.png' });
 
     const [summaryPage] = await Promise.all(
 
     [
         page.waitForEvent('popup'),
-        page.locator ("id=save-btn").click()
+        addRegistrationPage.clickSave()
+        
     ]
     )
 
@@ -40,17 +38,13 @@ test('registration', async ({ page }, testInfo) => {
     const currentName = await summaryPage.locator("//strong[contains(., 'Nombre')]/ancestor::p").textContent()
     const currentLastName = await summaryPage.locator("//strong[contains(., 'Apellido')]/ancestor::p").textContent()
     const currentAge = await summaryPage.locator("//strong[contains(., 'Edad')]/ancestor::p").textContent()
-
+    
+    
     expect(currentName).toContain(name)
     expect(currentLastName).toContain(lastName)
     expect(currentAge).toContain(age)
 
-    /*await summaryPage.screenshot({path: 'screenshots/register2.png', fullPage: true})
-    await testInfo.attach('register2', { // deja las imagenes en el reporte
-        body: await summaryPage.screenshot(),
-        contentType: 'image/png'
-    })*/
-
+  await summaryPage.screenshot({ path: 'evidencias/resultado.png' })
 
     await page.pause()
 
