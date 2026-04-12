@@ -1,7 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 
 export class AddShoppingPage {
-
     private readonly page: Page
     private readonly BtnAnadirCart1 : Locator
     private readonly BtnAnadirCart2: Locator
@@ -36,48 +35,42 @@ export class AddShoppingPage {
         this.CVVCheckout = page.locator("id=card-cvc")
         this.PayCheckout = page.locator("id=place-order-btn")
         this.BtnContinueShopping = page.locator("id=continue-shopping-btn")
-
     }
 
+    async addProduct1(){
+      await this.BtnAnadirCart1.click()       
+    }
 
-async addProduct1(){
-    await this.BtnAnadirCart1.click()
-       
-}
+    async addToCart(){
+      await this.BtnAnadirCart1.click()
+      await this.BtnAnadirCart2.click()
+      await this.BtnAnadirCart3.click()    
+    }
 
-async addToCart(){
-    await this.BtnAnadirCart1.click()
-    await this.BtnAnadirCart2.click()
-    await this.BtnAnadirCart3.click()
-    
-}
+    async removeProductCart() {
+      await this.RemoveProduct.click()
+    }
 
-async removeProductCart() {
-    await this.RemoveProduct.click()
-}
-async viewCart(){
-    await this.BtnViewCart.click()
-}
+    async viewCart(){
+      await this.BtnViewCart.click()
+    }
 
-async clickCheckout(){
-    await this.BtnCheckout.click()
-}
-async addForm(name: string, email: string, address: string, cardNumber: string, expDate: string, cvvtarjeta: string){
-    await this.NameCheckout.fill(name)
-    await this.EmailCheckut.fill(email)
-    await this.AddressCheckut.fill(address)
+    async clickCheckout(){
+      await this.BtnCheckout.click()
+    }
+
+    async addForm(name: string, email: string, address: string, cardNumber: string, expDate: string, cvvtarjeta: string){
+      await this.NameCheckout.fill(name)
+      await this.EmailCheckut.fill(email)
+      await this.AddressCheckut.fill(address)
 // Hacemos el click aquí adentro para desplegar el siguiente formulario del acordeon
-    await this.InforPayment.click()
+      await this.InforPayment.click()
+      await this.CardNumber.fill(cardNumber)
+      await this.ExpDate.fill(expDate)
+      await this. CVVCheckout.fill(cvvtarjeta)
+    }
 
-    await this.CardNumber.fill(cardNumber)
-    await this.ExpDate.fill(expDate)
-    await this. CVVCheckout.fill(cvvtarjeta)
-
-}
-
-async payCart(){
-    await this.PayCheckout.click()
-
-}
-
+    async payCart(){
+      await this.PayCheckout.click()
+    }
 }

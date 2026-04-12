@@ -6,10 +6,8 @@ import { NavigateTo } from '../pageobjects/login/navigate/NavigateTo';
 test('create transactions', async ({ page }) => {
     // 1. Aumentamos el tiempo a 60 segundos
     test.setTimeout(60000); 
-
     const navigateTo = new NavigateTo(page)
     await navigateTo.loginPage()
-
 
     // Login
     await page.locator('input#username').fill('user');
@@ -22,7 +20,6 @@ test('create transactions', async ({ page }) => {
     await btnAnadir.waitFor({ state: 'visible', timeout: 10000 });
 
     for (let i = 0; i < 5; i++) { // Probemos con 5 primero
-        // Hacer clic en el botón azul
         await btnAnadir.click();
 
         // 3. ESPERAR AL MODAL: Esperar que el campo 'date' sea visible
@@ -39,8 +36,7 @@ test('create transactions', async ({ page }) => {
         await btnGuardar.click();
 
         // Esperar a que el modal se cierre (el botón Guardar desaparece)
-        await expect(btnGuardar).not.toBeVisible();
-        
+        await expect(btnGuardar).not.toBeVisible();        
         console.log(`✅ Transacción ${i + 1} completada`);
-    }
-});
+        }
+    });

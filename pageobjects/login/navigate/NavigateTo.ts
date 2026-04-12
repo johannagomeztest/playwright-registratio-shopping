@@ -1,30 +1,22 @@
 import { Page } from "@playwright/test";
 
 
-export class NavigateTo{
-
+  export class NavigateTo{
     private readonly page: Page
 
-constructor(page: Page){
-
+  constructor(page: Page){
     this.page = page
+  }
 
-}
+  async loginPage(){
+    await this.page.goto('http://127.0.0.1:5500/login.html')    
+  }
 
-async loginPage(){
-
-    await this.page.goto('http://127.0.0.1:5500/login.html')
-    
-}
-
-async registrationPage(){
+  async registrationPage(){
     await this.page.goto('http://127.0.0.1:5501/register.html')
+  }
 
-}
-
-async shoppingCardPage(){
+  async shoppingCardPage(){
     await this.page.goto('http://127.0.0.1:5500')
-
-}
-
+  }
 }

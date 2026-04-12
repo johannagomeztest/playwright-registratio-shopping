@@ -27,27 +27,24 @@ test('userRegistration', async ({ page }) => {
 
     [
         page.waitForEvent('popup'),
-        addRegistrationPage.clickSave()
-        
+        addRegistrationPage.clickSave()        
     ]
     )
-
+    
     await summaryPage.waitForLoadState()
     await expect(summaryPage).toHaveTitle('Summary')
 
     const currentName = await summaryPage.locator("//strong[contains(., 'Nombre')]/ancestor::p").textContent()
     const currentLastName = await summaryPage.locator("//strong[contains(., 'Apellido')]/ancestor::p").textContent()
     const currentAge = await summaryPage.locator("//strong[contains(., 'Edad')]/ancestor::p").textContent()
-    
-    
+        
     expect(currentName).toContain(name)
     expect(currentLastName).toContain(lastName)
     expect(currentAge).toContain(age)
 
-  await summaryPage.screenshot({ path: 'evidencias/resultado.png' })
-
+    await summaryPage.screenshot({ path: 'evidencias/resultado.png' })
     await page.pause()
-
-   });
+   }
+  );
 
    
